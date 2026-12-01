@@ -1,0 +1,32 @@
+﻿AQUA - Third-party components
+==============================
+
+AQUA bundles an offline text-to-speech engine so reminders can be spoken
+without any network access. These components keep their own licenses.
+
+Piper (piper.exe, piper_phonemize.dll)
+  Fast, local neural text-to-speech. https://github.com/rhasspy/piper
+  License: MIT
+
+ONNX Runtime (onnxruntime.dll, onnxruntime_providers_shared.dll)
+  https://github.com/microsoft/onnxruntime
+  License: MIT
+
+eSpeak NG (espeak-ng.dll, espeak-ng-data/)
+  Phonemizer used by Piper. https://github.com/espeak-ng/espeak-ng
+  License: GNU General Public License v3.0 or later.
+  The complete corresponding source code is available at
+  https://github.com/espeak-ng/espeak-ng (the bundled build is unmodified).
+
+libtashkeel model (libtashkeel_model.ort)
+  Shipped with Piper. https://github.com/mush42/libtashkeel  License: MIT
+
+Voice model: en_US-joe-medium (voices/en_US-joe-medium.onnx)
+  From the Piper voices collection: https://huggingface.co/rhasspy/piper-voices
+  See the model card in that repository (en/en_US/joe/medium/MODEL_CARD)
+  for the dataset and license terms of this voice.
+
+Application framework
+  Tauri (MIT/Apache-2.0), React (MIT), rodio/cpal (MIT/Apache-2.0),
+  windows-rs (MIT/Apache-2.0), and other Rust/JavaScript crates under
+  MIT or Apache-2.0 licenses.

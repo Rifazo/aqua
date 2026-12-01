@@ -1,0 +1,9 @@
+* text=auto
+*.onnx binary
+*.ort binary
+*.dll binary
+*.exe binary
+*.png binary
+*.ico binary
+*.icns binary
+espeak-ng-data/** binary

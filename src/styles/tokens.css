@@ -1,0 +1,92 @@
+/* AQUA design tokens - one source of truth for the dashboard and the notification. */
+:root {
+  /* Surfaces (dark charcoal, layered) */
+  --c-bg: #0e1014;
+  --c-surface-1: #14171c;
+  --c-surface-2: #1a1e25;
+  --c-surface-3: #222730;
+  --c-elevated: #1c2029;
+  --c-border: rgba(255, 255, 255, 0.07);
+  --c-border-strong: rgba(255, 255, 255, 0.12);
+
+  /* Ink */
+  --c-text: #e8edf3;
+  --c-text-2: #a9b3c1;
+  --c-text-3: #737e8e;
+  --c-text-inverse: #0b1218;
+
+  /* Accents: blue -> cyan -> turquoise */
+  --c-blue: #60a5fa;
+  --c-sky: #7dd3fc;
+  --c-cyan: #22d3ee;
+  --c-teal: #2dd4bf;
+  --c-accent: var(--c-cyan);
+  --c-accent-soft: rgba(34, 211, 238, 0.12);
+  --c-accent-softer: rgba(34, 211, 238, 0.06);
+  --g-water: linear-gradient(160deg, #7dd3fc 0%, #22d3ee 50%, #14b8a6 100%);
+  --g-glow: radial-gradient(120% 90% at 50% 0%, rgba(34, 211, 238, 0.10), transparent 60%);
+
+  /* Status (reserved; always paired with text) */
+  --c-good: #34d399;
+  --c-warn: #fbbf24;
+  --c-danger: #f87171;
+
+  /* Typography */
+  --font-sans: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --fs-xs: 11px;
+  --fs-sm: 12.5px;
+  --fs-md: 13.5px;
+  --fs-lg: 15px;
+  --fs-xl: 19px;
+  --fs-2xl: 26px;
+  --fs-hero: 40px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --lh-tight: 1.2;
+  --lh-normal: 1.45;
+
+  /* Spacing (4px grid) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+
+  /* Radii */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+
+  /* Shadows */
+  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --sh-2: 0 6px 18px rgba(0, 0, 0, 0.32), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --sh-3: 0 18px 40px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --sh-focus: 0 0 0 2px var(--c-bg), 0 0 0 4px rgba(34, 211, 238, 0.55);
+
+  /* Motion */
+  --t-fast: 120ms;
+  --t-base: 200ms;
+  --t-slow: 360ms;
+  --t-enter: 520ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 1ms;
+    --t-base: 1ms;
+    --t-slow: 1ms;
+    --t-enter: 1ms;
+  }
+}

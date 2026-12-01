@@ -1,0 +1,170 @@
+/* AQUA bottle animations. Everything uses transform/opacity only, so the
+   compositor does the work and the CPU stays idle. */
+
+.bottle {
+  overflow: visible;
+  display: block;
+}
+
+.bottle * {
+  transform-box: view-box;
+}
+
+/* idle: gentle float + breathing shadow */
+.bottle .b-float {
+  transform-origin: 60px 170px;
+  animation: b-float 3.6s var(--ease-in-out, ease-in-out) infinite;
+}
+.bottle .b-shadow {
+  transform-origin: 60px 179px;
+  animation: b-shadow 3.6s var(--ease-in-out, ease-in-out) infinite;
+}
+@keyframes b-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes b-shadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.35; }
+  50% { transform: scaleX(0.9); opacity: 0.25; }
+}
+
+/* water */
+.bottle .b-water {
+  transition: transform 900ms var(--ease-out, ease-out);
+}
+.bottle .b-wave1 {
+  animation: b-wave 2.8s linear infinite;
+}
+.bottle .b-wave2 {
+  animation: b-wave 4.2s linear infinite reverse;
+}
+@keyframes b-wave {
+  from { transform: translateX(0); }
+  to { transform: translateX(-60px); }
+}
+
+.bottle .b-bubbles circle {
+  opacity: 0;
+  animation: b-bubble 4.5s ease-in infinite;
+}
+.bottle .b-bubbles circle:nth-child(2) { animation-delay: 1.6s; }
+.bottle .b-bubbles circle:nth-child(3) { animation-delay: 3s; }
+@keyframes b-bubble {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 0.7; }
+  70% { opacity: 0.4; }
+  100% { transform: translateY(-46px); opacity: 0; }
+}
+
+/* blink */
+.bottle .b-eyes {
+  transform-origin: 60px 128px;
+  animation: b-blink 5.2s infinite;
+}
+@keyframes b-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.12); }
+}
+.bottle[data-mood='sleepy'] .b-eyes,
+.bottle[data-mood='calm'] .b-eyes,
+.bottle[data-mood='celebrate'] .b-eyes {
+  animation: none;
+}
+
+/* splash + sparkles are hidden unless an animation uses them */
+.bottle .b-splash path,
+.bottle .b-sparkles path {
+  opacity: 0;
+}
+
+/* --- enter: pop up, wiggle, slosh, splash --- */
+.bottle[data-anim='enter'] .b-body {
+  transform-origin: 60px 170px;
+  animation:
+    b-pop 620ms var(--ease-spring, ease-out) both,
+    b-wiggle 820ms 560ms ease-in-out both;
+}
+.bottle[data-anim='enter'] .b-water,
+.bottle[data-anim='drink'] .b-water {
+  animation: b-slosh 1.3s 300ms ease-in-out both;
+}
+.bottle[data-anim='enter'] .b-splash path,
+.bottle[data-anim='drink'] .b-splash path {
+  animation: b-drop 900ms 520ms var(--ease-out, ease-out) both;
+}
+.bottle[data-anim='enter'] .b-splash .d1,
+.bottle[data-anim='drink'] .b-splash .d1 { --dx: -16px; --dy: -14px; }
+.bottle[data-anim='enter'] .b-splash .d2,
+.bottle[data-anim='drink'] .b-splash .d2 { --dx: 14px; --dy: -18px; animation-delay: 580ms; }
+.bottle[data-anim='enter'] .b-splash .d3,
+.bottle[data-anim='drink'] .b-splash .d3 { --dx: 4px; --dy: -24px; animation-delay: 640ms; }
+
+@keyframes b-pop {
+  0% { transform: translateY(26px) scale(0.6); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes b-wiggle {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-7deg); }
+  40% { transform: rotate(6deg); }
+  60% { transform: rotate(-4deg); }
+  80% { transform: rotate(2deg); }
+}
+@keyframes b-slosh {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  25% { translate: 0 -2px; rotate: -5deg; }
+  50% { translate: 0 1px; rotate: 4deg; }
+  75% { translate: 0 -1px; rotate: -2deg; }
+}
+.bottle .b-water {
+  transform-origin: 60px 0;
+}
+@keyframes b-drop {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 0; }
+}
+
+/* --- drink: lean back and take a sip --- */
+.bottle[data-anim='drink'] .b-body {
+  transform-origin: 60px 170px;
+  animation: b-sip 1.3s var(--ease-in-out, ease-in-out) both;
+}
+@keyframes b-sip {
+  0%, 100% { transform: rotate(0) translateY(0); }
+  30% { transform: rotate(-14deg) translateY(-6px); }
+  55% { transform: rotate(-12deg) translateY(-6px); }
+  80% { transform: rotate(3deg) translateY(0); }
+}
+
+/* --- celebrate: two happy hops + sparkles --- */
+.bottle[data-anim='celebrate'] .b-body {
+  transform-origin: 60px 170px;
+  animation: b-hop 900ms var(--ease-out, ease-out) 2 both;
+}
+.bottle[data-anim='celebrate'] .b-sparkles path {
+  transform-origin: center;
+  animation: b-sparkle 1.1s ease-out 2 both;
+}
+.bottle[data-anim='celebrate'] .b-sparkles .s2 { animation-delay: 160ms; }
+.bottle[data-anim='celebrate'] .b-sparkles .s3 { animation-delay: 320ms; }
+.bottle[data-anim='celebrate'] .b-sparkles .s4 { animation-delay: 480ms; }
+@keyframes b-hop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  15% { transform: translateY(0) scale(1.06, 0.94); }
+  45% { transform: translateY(-14px) scale(0.97, 1.04); }
+  75% { transform: translateY(0) scale(1.04, 0.96); }
+}
+@keyframes b-sparkle {
+  0% { opacity: 0; scale: 0.3; }
+  40% { opacity: 1; scale: 1.1; }
+  100% { opacity: 0; scale: 0.8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottle *,
+  .bottle[data-anim] .b-body {
+    animation: none !important;
+  }
+}
