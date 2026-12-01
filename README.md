@@ -1,10 +1,14 @@
-<div align="center">
+<p align="center">
+  <img src="docs/banners/aqua.png" alt="AQUA: a hydration agent that runs silently inside your system" width="100%">
+</p>
 
-# A Q U A
+<p align="center">
+  <a href="../../releases/latest"><img alt="Download for Windows" src="https://img.shields.io/badge/download-Windows%2010%20%2F%2011-00ff41?style=for-the-badge&labelColor=000000"></a>
+  <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-00ff41?style=for-the-badge&labelColor=000000">
+  <img alt="Offline" src="https://img.shields.io/badge/network-none-00ff41?style=for-the-badge&labelColor=000000">
+</p>
 
-**A hydration agent that runs silently inside your system.**
-
-```
+```text
 > AQUA v1.0.0 ............................ online
 > host ................................... Windows 10 / 11
 > mode ................................... system tray, silent
@@ -12,8 +16,6 @@
 > voice .................................. neural, offline
 > next signal ............................ scheduled
 ```
-
-</div>
 
 You live inside the code all day. Hours pass between keystrokes, and the body
 running the operator gets forgotten. AQUA is a small program that watches the
@@ -25,12 +27,12 @@ it fades back into the system.
 No accounts. No cloud. No telemetry. Nothing leaves the machine.
 
 <p align="center">
-  <img src="docs/screenshots/reminder.png" alt="An AQUA reminder in the corner of the screen" width="404">
+  <img src="docs/screenshots/reminder.png" alt="An AQUA reminder in the corner of the screen" width="388">
 </p>
 
-### Core systems
+<img src="docs/banners/core-systems.png" alt="Core systems" width="100%">
 
-| | |
+| System | What it does |
 |---|---|
 | **Signal** | An animated bottle character with moods, a drinking animation and a goal celebration, drawn in SVG and CSS |
 | **Voice** | Piper neural TTS (`en_US-joe-medium`), fully offline, on its own audio channel at -6 dB. The Windows master volume is never touched |
@@ -46,9 +48,8 @@ Built with **Tauri 2**, a **Rust** core and a **React + TypeScript** interface.
   <img src="docs/screenshots/statistics.png" alt="AQUA statistics" width="49%">
 </p>
 
----
 
-## Install
+<img src="docs/banners/install.png" alt="Install" width="100%">
 
 Download **`AQUA_1.0.0_x64-setup.exe`** from the
 [latest release](../../releases/latest) and run it. Everything is included,
@@ -66,11 +67,13 @@ the tray every time you sign in.
 removes the startup registration. Tick "Delete the application data" to also
 remove your history and settings.
 
----
 
-## Using AQUA
+<img src="docs/banners/using-aqua.png" alt="Using AQUA" width="100%">
 
-### Tray icon
+AQUA has three surfaces: the tray icon, the reminder card and the dashboard.
+
+<img src="docs/banners/tray-icon.png" alt="Tray icon" width="100%">
+
 | Action | Result |
 |---|---|
 | Left-click / double-click | Open the dashboard |
@@ -83,13 +86,14 @@ Windows may place new tray icons in the overflow menu (the `^` arrow). To keep t
 always visible, drag it onto the taskbar, or turn it on under
 *Settings > Personalization > Taskbar > Other system tray icons*.
 
-### Reminders
+<img src="docs/banners/reminders.png" alt="Reminders" width="100%">
+
 A reminder shows a greeting, one line of dialogue, today's progress and three
 buttons: **+150 ml**, **+250 ml** and **Snooze 10m**. The x (or Esc) dismisses it.
 Hovering keeps it open; otherwise it fades out after the configured time.
 Clicking the bottle opens the dashboard. Reminders never take keyboard focus.
 
-### Dashboard
+<img src="docs/banners/dashboard.png" alt="Dashboard" width="100%">
 
 <p align="center">
   <img src="docs/screenshots/settings.png" alt="AQUA settings" width="70%">
@@ -99,9 +103,8 @@ Clicking the bottle opens the dashboard. Reminders never take keyboard focus.
 - **Statistics** - today, 7- and 30-day averages, goal streak, entries, best day, and a daily chart (7 or 30 days) with a table view.
 - **Settings** - everything below. Changes save instantly.
 
----
 
-## Configuration
+<img src="docs/banners/configuration.png" alt="Configuration" width="100%">
 
 | Setting | Default | Notes |
 |---|---|---|
@@ -122,14 +125,16 @@ Clicking the bottle opens the dashboard. Reminders never take keyboard focus.
 | Speaking speed | Normal | Relaxed / Normal / Brisk. |
 | Daily target | 2,000 ml | A personal target, **not** medical advice; adjust it to suit you. |
 
-### How scheduling behaves
+<img src="docs/banners/scheduling.png" alt="How scheduling behaves" width="100%">
+
 - Reminders happen only within active hours. After the last one of the day, the next is planned for shortly after the start time tomorrow.
 - **No catch-up floods.** If the PC was asleep, hibernated or off when a reminder was due, it is not replayed. AQUA plans one new reminder a few minutes after you are back.
 - **Resume** continues the normal rhythm from that moment. Missed reminders are never shown.
 - **Snooze** (10/30/60 from the dashboard, 10 from a reminder, 30 from the tray) moves only the next reminder.
 - Pause, snooze, the plan for the next reminder, and recently used messages are all saved, so they survive restarts.
 
-### Audio
+<img src="docs/banners/audio.png" alt="Audio" width="100%">
+
 AQUA plays speech through its own WASAPI audio session. The *Voice volume*
 setting scales only AQUA's stream; the Windows master volume is never read or
 changed. AQUA also appears as its own entry in the Windows volume mixer.
@@ -141,7 +146,8 @@ AQUA falls back to a Windows voice, and if that fails too, the reminder still ap
 No sound is played while paused, during *silent* quiet hours, or when Sound or
 Speak reminders is turned off.
 
-### The voice
+<img src="docs/banners/the-voice.png" alt="The voice" width="100%">
+
 AQUA uses the same engine and voice as NEO: **Piper** with the
 `en_US-joe-medium` neural model. It runs fully offline and is bundled with the
 installer. AQUA renders each sentence separately, trims Piper's trailing
@@ -152,7 +158,8 @@ To add more Piper voices, put a `*.onnx` + `*.onnx.json` pair from
 <https://huggingface.co/rhasspy/piper-voices> into `%APPDATA%\app.aqua.companion\voices\`,
 then reopen Settings.
 
-### Your own messages
+<img src="docs/banners/your-own-messages.png" alt="Your own messages" width="100%">
+
 AQUA ships with 121 lines across eight categories (friendly, funny,
 motivational, work, playful AI, gentle health, creative and short), plus
 morning, afternoon, evening and seasonal lines. Recently shown lines are not
@@ -172,9 +179,8 @@ To add your own, create `%APPDATA%\app.aqua.companion\messages.custom.json`:
 
 Restart AQUA (tray > Exit AQUA, then start it again) to load them.
 
----
 
-## Data and privacy
+<img src="docs/banners/data-and-privacy.png" alt="Data and privacy" width="100%">
 
 | What | Where |
 |---|---|
@@ -191,9 +197,8 @@ Logs contain operational events only: no message text and no intake amounts.
 **Settings > Data** can export your history as CSV, open these folders, or
 reset statistics.
 
----
 
-## Troubleshooting
+<img src="docs/banners/troubleshooting.png" alt="Troubleshooting" width="100%">
 
 | Problem | What to do |
 |---|---|
@@ -209,9 +214,8 @@ Command-line switches (sent to the running instance): `--preview` shows a
 reminder, `--open=stats` / `--open=settings` opens a dashboard page, and
 `--autostart` starts silently (used by the startup entry).
 
----
 
-## Build from source
+<img src="docs/banners/build-from-source.png" alt="Build from source" width="100%">
 
 Requirements: Windows 10/11, Node.js 20+, Rust (stable, MSVC), and the Visual Studio
 Build Tools with the C++ workload. Tauri downloads NSIS automatically.
@@ -231,7 +235,7 @@ Real voice check (renders `src-tauri\target\voice-full.wav` and `voice-minus6db.
 cd src-tauri; cargo test voice_pipeline -- --ignored --nocapture
 ```
 
-### Project layout
+<img src="docs/banners/project-layout.png" alt="Project layout" width="100%">
 
 ```
 src/                         React UI
